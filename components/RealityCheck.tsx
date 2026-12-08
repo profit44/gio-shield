@@ -129,7 +129,7 @@ function WalletPanel({ params, tokenMint, tokenSymbol, spendUsd }: { params: Par
           <div>{tokenSymbol} held</div><div>{fmtNum(data.amount)}{ev ? ` (≈ ${fmtUsd(ev.quotedUsd, 2)} at the quoted price)` : ""}</div>
           {ev && <><div>If you sold all of it now</div><div><b>{fmtUsd(ev.exitUsd, 2)}</b> ({ev.lossPct.toFixed(1)}% below the quoted value) · {fmtPct(ev.shareOfExitPct, 2)} of the pool's exit liquidity</div></>}
           <div>SOL balance</div><div>{data.sol.toFixed(4)} SOL{data.solUsd ? ` (≈ ${fmtUsd(data.sol * data.solUsd, 2)})` : ""}</div>
-          {data.solUsd ? <><div>This {fmtUsd(spendUsd)} trade</div><div>{fmtPct((spendUsd / (data.sol * data.solUsd || 1)) * 100, 1)} of your SOL balance</div></> : null}
+          {data.solUsd ? <><div>This {fmtUsd(spendUsd)} trade</div><div>{data.sol * data.solUsd < spendUsd ? "more than this wallet's SOL balance" : fmtPct((spendUsd / (data.sol * data.solUsd)) * 100, 1) + " of this wallet's SOL balance"}</div></> : null}
           <div>Read at</div><div>{data.checkedAt.replace("T", " ").slice(0, 19)} UTC{data.slot ? `, slot ${data.slot}` : ""}</div>
         </div>
       </div>}
