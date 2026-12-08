@@ -74,7 +74,7 @@ export async function analyze(address: string, deps: AnalyzeDeps = {}): Promise<
       tokenReserve: virtualT, tokenReserveReported: primary.tokenReserve, quoteReserve: primary.quoteReserve, reserveNote,
       combined: combinedQ > 0 ? { quoteReserve: combinedQ, tokenReserve: (combinedQ * primary.quotePriceUsd) / tokenPx, pools: combinedPools.length } : null, feeBps: fee.bps, feeSource: fee.note, poolType: fee.poolType,
       transferFeeBps: mint.transferFeeBps, transferFeeMaxTokens: mint.transferFeeMax != null ? mint.transferFeeMax / 10 ** dec : null,
-      networkFeeQuote, networkFeeNote: `${NETWORK_FEE_SOL} SOL per swap (5,000-lamport base fee + 100,000-lamport priority fee, assumed)${solUsd ? ` at SOL $${solUsd.toFixed(2)}` : "; SOL price unavailable"}. First-time buyers also lock ~0.002 SOL of refundable rent for the token account.`,
+      networkFeeQuote, solUsd: solUsd ?? null, tokenPriceUsd: tokenPx, networkFeeNote: `${NETWORK_FEE_SOL} SOL per swap (5,000-lamport base fee + 100,000-lamport priority fee, assumed)${solUsd ? ` at SOL $${solUsd.toFixed(2)}` : "; SOL price unavailable"}. First-time buyers also lock ~0.002 SOL of refundable rent for the token account.`,
       stressHolders: holders.largestExPool ? STRESS_FRACTIONS.map((f) => ({ label: `the largest holder sells ${f * 100}% of their tokens`, tokens: holders.largestExPool!.amount * f, pct: holders.largestExPool!.pct * f })) : [],
       observedAt: generatedAt,
     };

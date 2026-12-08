@@ -43,7 +43,7 @@ export interface HistoryView {
 export interface RealityInputs {
   pool: string; quoteMint: string; quoteSymbol: string; tokenSymbol: string; quotePriceUsd: number; tokenReserve: number; tokenReserveReported: number; reserveNote: string; quoteReserve: number;
   combined: { quoteReserve: number; tokenReserve: number; pools: number } | null;
-  feeBps: number; feeSource: string; transferFeeBps: number; transferFeeMaxTokens: number | null; networkFeeQuote: number; networkFeeNote: string;
+  feeBps: number; feeSource: string; transferFeeBps: number; transferFeeMaxTokens: number | null; networkFeeQuote: number; networkFeeNote: string; solUsd: number | null; tokenPriceUsd: number;
   stressHolders: { label: string; tokens: number; pct: number }[]; poolType: string; observedAt: string;
 }
 export interface JupiterCheck {

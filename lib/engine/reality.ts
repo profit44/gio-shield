@@ -77,3 +77,14 @@ export function realityCheck(p: RealityParams): RealityResult | null {
   else exit = { level: "ok", title: "Exit liquidity large relative to this trade", plain: `Your position would be ${positionShareOfExitPct.toFixed(2)}% of the pool's quote side${worst ? `; even if ${worst.label} sold first you'd get back about ${usd(worst.sellBackUsd)}` : ""}. Liquidity can still be withdrawn later.` };
   return { slippageBps: slip * 10_000, minTokens, worstCaseExtraUsd, spendUsd, spendQuote, poolFeeQuote: spendQuote * f, tokensOut, transferFeeOnBuy, tokensReceived, midPriceUsd, effectivePriceUsd, priceImpactPct, valueAtMidUsd, entryCostPct, sellBackQuote, sellBackUsd, roundTripLossPct, roundTripLossUsd, networkFeesUsd, positionShareOfExitPct, stress, depth, verdict, exit };
 }
+
+/** What selling an existing position returns in this pool right now (wallet panel). */
+export function exitValue(p: Omit<RealityParams, "spendUsd" | "stress">, tokens: number): { quotedUsd: number; exitUsd: number; lossPct: number; shareOfExitPct: number } | null {
+  const { quotePriceUsd: qp, tokenReserve: T, quoteReserve: Q, feeBps } = p;
+  if (!(tokens > 0) || !(qp > 0) || !(T > 0) || !(Q > 0)) return null;
+  const tfBps = p.transferFeeBps ?? 0; const net = p.networkFeeQuote ?? 0;
+  const quotedUsd = tokens * (Q / T) * qp;
+  const exitUsd = Math.max(0, cpOut(tokens - tfee(tokens, tfBps, p.transferFeeMaxTokens), T, Q, feeBps) - net) * qp;
+  return { quotedUsd, exitUsd, lossPct: quotedUsd > 0 ? ((quotedUsd - exitUsd) / quotedUsd) * 100 : 0, shareOfExitPct: (quotedUsd / (Q * qp)) * 100 };
+}
+export const LADDER_USD = [25, 100, 500, 1000, 5000, 25000];

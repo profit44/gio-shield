@@ -1,0 +1,41 @@
+name: shield-watch
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: shield-watch
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: store
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Analyse watchlist (CoinGecko API + Solana mainnet RPC, read-only)
+        run: npx tsx scripts/watch.ts --store store
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      - name: Anchor run report hash on Solana devnet (Memo)
+        run: npx tsx scripts/anchor.ts --store store
+        env:
+          DEVNET_SECRET_KEY: ${{ secrets.DEVNET_SECRET_KEY }}
+      - name: Commit to data branch
+        working-directory: store
+        run: |
+          git config user.name "gio-shield-watch"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "watch $(date -u +%Y-%m-%dT%H:%M:%SZ)" || exit 0
+          for i in 1 2 3; do git push && break; git pull --rebase -q; done
