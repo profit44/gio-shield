@@ -1,0 +1,162 @@
+[
+  {
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "symbol": "Bonk",
+    "name": "Bonk",
+    "image": "https://coin-images.coingecko.com/coins/images/28600/small/bonk.jpg?1696527587",
+    "why": "Large, established memecoin (BONK)",
+    "generatedAt": "2026-12-08T09:19:33.365Z",
+    "reportId": "sh-DezXAZ8z-20261208T0919",
+    "hash": "fe1d93a8eaa1c915d344da51f8357631f31c58295d326f28cdfd77cdf7067c7d",
+    "summary": {
+      "high": 1,
+      "medium": 3,
+      "low": 0,
+      "notFound": 14,
+      "unknown": 2,
+      "headline": "1 high and 3 medium risk signals found; 14 checks found nothing; 2 could not be completed."
+    },
+    "primaryPool": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+    "calls": 6
+  },
+  {
+    "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "symbol": "$WIF",
+    "name": "dogwifhat",
+    "image": "https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428",
+    "why": "Established memecoin (WIF)",
+    "generatedAt": "2026-12-08T09:19:37.707Z",
+    "reportId": "sh-EKpQGSJt-20261208T0919",
+    "hash": "dd85c6ee4439eeac10b5c78bd63c94a3d1cb6729f4aaaa52053544051e6fffb8",
+    "summary": {
+      "high": 1,
+      "medium": 4,
+      "low": 0,
+      "notFound": 13,
+      "unknown": 2,
+      "headline": "1 high and 4 medium risk signals found; 13 checks found nothing; 2 could not be completed."
+    },
+    "primaryPool": "EP2ib6dYdEeqD8MfE2ezHCxX3kP3K2eLKkirfPm5eyMx",
+    "calls": 6
+  },
+  {
+    "address": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+    "symbol": "PYUSD",
+    "name": "PayPal USD",
+    "image": "https://coin-images.coingecko.com/coins/images/31212/small/PYUSD_Token_Logo_2x.png?1765987788",
+    "why": "Token-2022 stablecoin with freeze, mint, permanent delegate (PYUSD)",
+    "generatedAt": "2026-12-08T09:19:39.768Z",
+    "reportId": "sh-2b1kV6Dk-20261208T0919",
+    "hash": "57f2ac9682cc3fa66dd4069429f173aa7cf096cbaceffeade08e1e70e7037485",
+    "summary": {
+      "high": 6,
+      "medium": 2,
+      "low": 0,
+      "notFound": 9,
+      "unknown": 3,
+      "headline": "6 high and 2 medium risk signals found; 9 checks found nothing; 3 could not be completed."
+    },
+    "primaryPool": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+    "calls": 6
+  },
+  {
+    "address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+    "symbol": "CLAUDIA",
+    "name": "Claudia",
+    "image": "https://coin-images.coingecko.com/coins/images/102179377/small/claudia.png?1795766808",
+    "why": "Graduated pump.fun token on PumpSwap, mid cap (CLAUDIA)",
+    "generatedAt": "2026-12-08T09:19:43.110Z",
+    "reportId": "sh-2j5SaS7x-20261208T0919",
+    "hash": "bfdf4acf1a3395a19ab546cccb0d41e4cb4d97322ba15c8efcfa272f948866a8",
+    "summary": {
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "notFound": 18,
+      "unknown": 2,
+      "headline": "No risk signals found in 18 checks (2 could not be completed). This is not a guarantee of safety."
+    },
+    "primaryPool": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+    "calls": 6
+  },
+  {
+    "address": "wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump",
+    "symbol": "SATINU",
+    "name": "Satoshi Inu",
+    "image": "https://assets.geckoterminal.com/jobbvjjiuyp10h8cycufsabha8xv",
+    "why": "Day-old PumpSwap token (SATINU)",
+    "generatedAt": "2026-12-08T09:19:45.430Z",
+    "reportId": "sh-wjtfbqJa-20261208T0919",
+    "hash": "8178edf0d3d65ead27f84ec3804581d79c38f1ea253915de8cf629f523956cd6",
+    "summary": {
+      "high": 0,
+      "medium": 3,
+      "low": 0,
+      "notFound": 15,
+      "unknown": 2,
+      "headline": "0 high and 3 medium risk signals found; 15 checks found nothing; 2 could not be completed."
+    },
+    "primaryPool": "EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k",
+    "calls": 6
+  },
+  {
+    "address": "HebauSrhg2LqS1RGrP6mnXKDTYnUgJhJE1nUPiWQpump",
+    "symbol": "GRINDOOR",
+    "name": "Cupsey The Grindoor",
+    "image": "https://assets.geckoterminal.com/hjfi146w73dz7hodlhn1ml65tbdl",
+    "why": "Hours-old PumpSwap token (GRINDOOR)",
+    "generatedAt": "2026-12-08T09:19:47.433Z",
+    "reportId": "sh-HebauSrh-20261208T0919",
+    "hash": "7c160b1eb05ecf0bb8a158f2a0941356ecc2349f052a5a77b3af91fc3946221f",
+    "summary": {
+      "high": 1,
+      "medium": 4,
+      "low": 0,
+      "notFound": 13,
+      "unknown": 2,
+      "headline": "1 high and 4 medium risk signals found; 13 checks found nothing; 2 could not be completed."
+    },
+    "primaryPool": "ENvGx8fwtoimw6LpfJdc9YwQ2sN8TxfytqFPx7BX87o6",
+    "calls": 6
+  },
+  {
+    "address": "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump",
+    "symbol": "MIM",
+    "name": "Memes Into Money",
+    "image": "https://assets.geckoterminal.com/g2ej5ublc68imswsy2qlm5fco28x",
+    "why": "Hours-old PumpSwap token, thin liquidity (MIM)",
+    "generatedAt": "2026-12-08T09:19:49.738Z",
+    "reportId": "sh-6AJ1bDKR-20261208T0919",
+    "hash": "74ecdf7fcc1e668978bc69faadeb24c80d93ed2ba3dcce432c6132753be53331",
+    "summary": {
+      "high": 2,
+      "medium": 2,
+      "low": 0,
+      "notFound": 14,
+      "unknown": 2,
+      "headline": "2 high and 2 medium risk signals found; 14 checks found nothing; 2 could not be completed."
+    },
+    "primaryPool": "2zxdJf35pxRRHWANdaV7qbi6xFpsw8cuN86oQzXFrKK8",
+    "calls": 6
+  },
+  {
+    "address": "3wLmF5BmzmaithBme5C2U7269NkXLGU7w7tx2fEopump",
+    "symbol": "weirdcat",
+    "name": "weird cat",
+    "image": "https://assets.geckoterminal.com/phji4htme8anuhvgyubxxu5x26lr",
+    "why": "Tiny pump.fun bonding-curve token (weirdcat)",
+    "generatedAt": "2026-12-08T09:19:51.734Z",
+    "reportId": "sh-3wLmF5Bm-20261208T0919",
+    "hash": "0bf8cdc3221a880fce2e420ec68bc00d55b12d9feeaac47f4e07fbc092b63096",
+    "summary": {
+      "high": 2,
+      "medium": 1,
+      "low": 0,
+      "notFound": 15,
+      "unknown": 2,
+      "headline": "2 high and 1 medium risk signals found; 15 checks found nothing; 2 could not be completed."
+    },
+    "primaryPool": "2wmpZWFjs5LDeT2XybtRnWHaKaH8KqR2CQBLokLnqMWU",
+    "calls": 6
+  }
+]
