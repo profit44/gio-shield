@@ -5,6 +5,8 @@
    - `mintAuthority`, `freezeAuthority`, decimals and supply
    - all Token-2022 extensions
 
+   When api.mainnet-beta keeps returning 429, the last retry goes to a second public RPC (SOLANA_RPC_FALLBACK_URL, default publicnode).
+
    Risky extensions are flagged: transfer fee and fee authority, permanent delegate, transfer hook with a program set, pausable, non-transferable, and default-frozen accounts. A transfer fee is also charged inside the Reality Check, on both the buy and the sell. Example: PYUSD shows a permanent delegate and a fee authority, read from slot 478948260 on 8 Dec 2026.
 
 2. **Solana DEX economics.** The Reality Check models swaps on Solana pools:

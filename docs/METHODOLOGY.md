@@ -17,6 +17,7 @@ The /method page in the app renders the same thresholds from code (`lib/engine/s
 
 - **Sandwich exposure.** tokens × slippage tolerance × market price.
 - **Exit stress.** The largest non-pool holder sells 10%, 25% or 100% of their tokens first, then you sell. The verdict and the signal use the 25% case on all top pools combined. A signal is raised when your sell-back loses 50% or more.
+- **Size this pool can take.** The largest spend with a round trip under 3% and under 10%. Found by scanning a geometric grid, then bisecting; tiny sizes can fail because of the fixed network fee.
 - **Depth.** Buy size that moves the price p% = pQ/(1−f).
 - **Cross-check.** Jupiter quotes $X USDC → token and back. The signal uses the worse of the model and Jupiter.
 - **Fees.** CoinGecko does not publish pool fee tiers, so fees are per-DEX assumptions, shown in the UI and editable by the user. PumpSwap canonical SOL pools use the market-cap ladder from pump.fun's fees page: 1.25% → 0.30%.

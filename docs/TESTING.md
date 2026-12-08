@@ -5,7 +5,7 @@ These are the outputs of the commands, not targets. All UTC times in this docume
 ## Static checks and unit tests
 ```
 npx tsc --noEmit                      -> no errors
-npx vitest run                        -> Test Files 5 passed (5), Tests 35 passed (35)
+npx vitest run                        -> Test Files 5 passed (5), Tests 37 passed (37)
 npx tsx scripts/security-scan.ts      -> [scan] clean (live secret values checked: 2)
 grep signTransaction|signAndSend|signMessage in app/ components/ lib/ -> 0 matches
 npx next build                        -> compiled successfully (11 routes)
@@ -16,11 +16,11 @@ The test files are:
 
 | File | Tests | What it covers |
 |---|---|---|
-| reality.test.ts | 13 | x*y=k invariant; invalid inputs; impact charged both ways; about 2× the pool fee per round trip; cost grows with size; Token-2022 fee on both legs plus the cap; network fee; the depth formula gives exactly 1%; stress ordering; slippage bound; verdict wording never says "safe"; exitValue matches the sell leg |
+| reality.test.ts | 14 | x*y=k invariant; invalid inputs; impact charged both ways; about 2× the pool fee per round trip; cost grows with size; Token-2022 fee on both legs plus the cap; network fee; the depth formula gives exactly 1%; stress ordering; slippage bound; verdict wording never says "safe"; exitValue matches the sell leg; size advice (incl. the case where the fixed network fee makes tiny trades fail) |
 | mint.test.ts | 4 | Real mainnet `getAccountInfo` for BONK (SPL, no authorities) and PYUSD (Token-2022, permanent delegate, fee authority, hook with a null program not flagged); missing and non-mint accounts; an active transfer fee |
 | normalize.test.ts | 5 | Recorded CoinGecko responses for BONK: pools and reserves, token info, holders with pool-vault exclusion, trade flow counting, OHLCV history |
 | pipeline.test.ts | 8 | `analyze()` end to end on recorded responses (stubbed fetch); pool-address input; the API key never appears in output or errors; 429 retry with Retry-After; 404 fails fast; cache; refuses to run without a key; address validation |
-| misc.test.ts | 5 | PumpSwap fee ladder; canonical-pool rule; report hash canonicalisation and memo format; rate limit; wording of the zero-signal summary |
+| misc.test.ts | 6 | PumpSwap fee ladder; canonical-pool rule; report hash canonicalisation and memo format; rate limit; wording of the zero-signal summary; mainnet RPC falls back to a second public endpoint after repeated 429s |
 
 ## Live smoke test against a local production build (`next start`, with key)
 | Request | Result |

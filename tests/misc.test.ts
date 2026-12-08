@@ -36,3 +36,13 @@ describe("summary wording", () => {
     expect(summarize([]).headline).toMatch(/not a guarantee/);
   });
 });
+
+import { rpc, MAINNET_RPC, MAINNET_FALLBACK_RPC } from "../lib/solana/rpc";
+describe("Solana RPC", () => {
+  it("falls back to the second public endpoint when the default one keeps rate-limiting", async () => {
+    const urls: string[] = [];
+    const f = (async (u: string) => { urls.push(u); return u === MAINNET_FALLBACK_RPC ? new Response(JSON.stringify({ result: { context: { slot: 7 }, value: 1 } })) : new Response("", { status: 429 }); }) as any;
+    const r = await rpc("getSlot", [], MAINNET_RPC, f);
+    expect(urls.slice(0, 2)).toEqual([MAINNET_RPC, MAINNET_RPC]); expect(urls[2]).toBe(MAINNET_FALLBACK_RPC); expect(r.slot).toBe(7);
+  });
+});

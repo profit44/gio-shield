@@ -41,6 +41,7 @@ export default function ReportView({ r, liveError }: { r: ShieldReport; liveErro
       <p className="disclaimer" style={{ marginTop: 12 }}>"Not found" means GIO Shield did not see that risk in the data it read; it does not mean the token is safe. Tokens with no signals can still go to zero. Not financial advice.</p>
     </div>
 
+    <nav className="row tiny" style={{ marginTop: 12, gap: 14 }} aria-label="Sections"><a href="#reality">Reality Check</a><a href="#signals">All checks</a><a href="#holders">Holders &amp; flow</a><a href="#history">History &amp; mint</a><a href="#pools">Pools</a></nav>
     <div style={{ marginTop: 14 }}>
       {r.reality ? <RealityCheck inputs={r.reality} options={opts} jupiter={r.jupiter} tokenSymbol={t.symbol} tokenMint={t.address} decimals={r.mint.decimals ?? t.decimals} observedAt={r.reality.observedAt} mode={r.mode} />
         : <div className="card"><h2 style={{ marginTop: 0 }}>Transaction Reality Check</h2><p className="muted">No pool with usable reserves was found, so there is no reliable estimate of what you'd receive. That alone is a reason for caution.</p></div>}
@@ -49,7 +50,7 @@ export default function ReportView({ r, liveError }: { r: ShieldReport; liveErro
     <h2 id="signals">All checks, with evidence</h2>
     <Signals signals={r.signals} />
 
-    <div className="grid g2" style={{ marginTop: 18 }}>
+    <div className="grid g2" style={{ marginTop: 18 }} id="holders">
       <div className="card">
         <h3>Top holders (CoinGecko)</h3>
         {r.holders.topAvailable ? <div className="tablewrap"><table><thead><tr><th>#</th><th>Wallet</th><th className="num">Share</th><th className="num">Value</th></tr></thead><tbody>
@@ -70,7 +71,7 @@ export default function ReportView({ r, liveError }: { r: ShieldReport; liveErro
       </div>
     </div>
 
-    <div className="grid g2" style={{ marginTop: 14 }}>
+    <div className="grid g2" style={{ marginTop: 14 }} id="history">
       <div className="card">
         <h3>Pool history</h3>
         {r.history && r.history.closes.length > 1 ? <><Spark values={r.history.closes.map((c) => c.c)} label="daily close price" /><p className="tiny muted">Daily close, last {r.history.days} days (CoinGecko OHLCV of the main pool). Drawdown from high: {fmtPct(r.history.drawdownPct)}.</p></> : <p className="small muted">Less than two days of daily price history.</p>}
@@ -91,7 +92,7 @@ export default function ReportView({ r, liveError }: { r: ShieldReport; liveErro
     </div>
 
     <div className="card" style={{ marginTop: 14 }}>
-      <h3>Pools (CoinGecko, top by liquidity)</h3>
+      <h3 id="pools">Pools (CoinGecko, top by liquidity)</h3>
       <div className="tablewrap"><table><thead><tr><th>Pool</th><th>DEX</th><th className="num">Exit side</th><th className="num">Total reserve</th><th className="num">Vol 24h</th><th>Created</th></tr></thead><tbody>
         {r.pools.map((p) => <tr key={p.address}><td>{p.name}{p.address === r.primaryPool ? <span className="pill">main</span> : null}<div className="mono muted">{p.address}</div></td><td>{p.dex}</td><td className="num">{fmtUsd(p.quoteSideUsd)}</td><td className="num">{fmtUsd(p.reserveUsd)}</td><td className="num">{fmtUsd(p.volume24hUsd)}</td><td className="tiny">{p.createdAt?.slice(0, 10) ?? "?"}</td></tr>)}
       </tbody></table></div>

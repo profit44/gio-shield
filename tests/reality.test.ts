@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cpOut, exitValue, realityCheck } from "../lib/engine/reality";
+import { cpOut, exitValue, maxSpendUnder, realityCheck } from "../lib/engine/reality";
 
 const base = { quotePriceUsd: 100, tokenReserve: 1_000_000, quoteReserve: 1_000, feeBps: 30, networkFeeQuote: 0 };
 
@@ -73,5 +73,18 @@ describe("Transaction Reality Check", () => {
     const e = exitValue(base, r.tokensReceived)!;
     expect(e.exitUsd).toBeCloseTo(r.sellBackUsd, 6);
     expect(exitValue(base, 0)).toBeNull();
+  });
+});
+
+describe("size advice", () => {
+  it("maxSpendUnder returns the largest size under the target, and 0 when fees alone exceed it", () => {
+    const s = maxSpendUnder(base, 3);
+    expect(realityCheck({ ...base, spendUsd: s })!.roundTripLossPct).toBeLessThan(3);
+    expect(realityCheck({ ...base, spendUsd: s * 1.01 })!.roundTripLossPct).toBeGreaterThan(2.99);
+    expect(maxSpendUnder({ ...base, feeBps: 200 }, 3)).toBe(0);
+    // fixed network fee makes $1 fail while $25 passes: advice must still find the passing range
+    const nf = { ...base, feeBps: 100, networkFeeQuote: 0.000126 };
+    expect(realityCheck({ ...nf, spendUsd: 1 })!.roundTripLossPct).toBeGreaterThan(2.2);
+    expect(maxSpendUnder(nf, 2.2)).toBeGreaterThan(1);
   });
 });

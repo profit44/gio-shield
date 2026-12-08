@@ -1,6 +1,8 @@
 import type { MintInfo } from "../types";
 /** Read-only Solana JSON-RPC helpers. Nothing here signs or sends a transaction. */
 export const MAINNET_RPC = process.env.SOLANA_RPC_URL ?? "https://api.mainnet-beta.solana.com";
+/** Second public mainnet endpoint tried on the last attempt when the default one is rate-limited or down. */
+export const MAINNET_FALLBACK_RPC = process.env.SOLANA_RPC_FALLBACK_URL ?? "https://solana-rpc.publicnode.com";
 export const DEVNET_RPC = process.env.SOLANA_DEVNET_RPC_URL ?? "https://api.devnet.solana.com";
 export const WSOL = "So11111111111111111111111111111111111111112";
 export const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -12,7 +14,8 @@ export async function rpc<T = any>(method: string, params: unknown[], url = MAIN
   let last: unknown;
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetchImpl(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), cache: "no-store" } as RequestInit);
+      const target = i === 2 && url === MAINNET_RPC ? MAINNET_FALLBACK_RPC : url;
+      const r = await fetchImpl(target, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), cache: "no-store" } as RequestInit);
       if (r.status === 429) { last = new Error("RPC rate limited (429)"); await new Promise((s) => setTimeout(s, 700 * 2 ** i)); continue; }
       const j: any = await r.json();
       if (j.error) throw new Error(`RPC ${method}: ${j.error.message ?? "error"}`);

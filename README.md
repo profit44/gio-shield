@@ -23,7 +23,7 @@ It also shows:
 - where the money goes: price impact, pool fee, transfer fee, network fees and sandwich exposure
 - **exit-liquidity stress**: what you'd get back if the largest holder sold 10%, 25% or 100% of their tokens before you
 - the buy size that moves the price 1%, 5% or 10%
-- a cost ladder from $25 to $25K
+- a cost ladder from $25 to $25K, and the largest size that keeps the round trip under 3% or 10%
 - a plain-language verdict: *Normal trading friction*, *Expensive round trip*, *Very expensive round trip* or *Most of this money would not come back*
 - an **independent cross-check** against a live Jupiter quote for the same round trip (read-only). When the model and the live quote disagree, the app says so and tells you to trust the worse number.
 
@@ -65,7 +65,7 @@ bundle/             committed copy of stored analyses, used when the data branch
 cp .env.example .env.local   # set COINGECKO_API_KEY (server-side only)
 npm ci
 npm run dev                  # http://localhost:3000
-npm test                     # 35 tests
+npm test                     # 37 tests
 npm run build && npm start
 ```
 

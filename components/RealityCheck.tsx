@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { realityCheck, exitValue, LADDER_USD, type RealityResult } from "@/lib/engine/reality";
+import { realityCheck, exitValue, maxSpendUnder, LADDER_USD, type RealityResult } from "@/lib/engine/reality";
 import type { JupiterCheck, RealityInputs } from "@/lib/types";
 import type { PoolOption } from "@/lib/poolOptions";
 import { fmtNum, fmtPct, fmtUsd } from "@/lib/num";
@@ -18,6 +18,7 @@ export default function RealityCheck({ inputs, options, jupiter, tokenSymbol, to
   const params = pool ? { quotePriceUsd: pool.quotePriceUsd, tokenReserve: pool.tokenReserve, quoteReserve: pool.quoteReserve, feeBps, transferFeeBps: inputs.transferFeeBps, transferFeeMaxTokens: inputs.transferFeeMaxTokens, networkFeeQuote: (inputs.networkFeeQuote * inputs.quotePriceUsd) / pool.quotePriceUsd, stress: inputs.stressHolders, slippageBps: slipBps } : null;
   const r: RealityResult | null = useMemo(() => (params ? realityCheck({ ...params, spendUsd: spend }) : null), [spend, poolKey, feeBps, slipBps]); // eslint-disable-line react-hooks/exhaustive-deps
   const ladder = useMemo(() => (params ? LADDER_USD.map((u) => ({ u, r: realityCheck({ ...params, spendUsd: u }) })) : []), [poolKey, feeBps, slipBps]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sizes = useMemo(() => (params ? { s3: maxSpendUnder(params, 3), s10: maxSpendUnder(params, 10) } : null), [poolKey, feeBps, slipBps]); // eslint-disable-line react-hooks/exhaustive-deps
   const [jq, setJq] = useState<JupiterCheck | null>(jupiter);
   const [jBusy, setJBusy] = useState(false);
   const requote = async () => {
@@ -43,6 +44,7 @@ export default function RealityCheck({ inputs, options, jupiter, tokenSymbol, to
       <div className={lvClass} style={{ marginTop: 12 }}>
         <div className="lvt">{r.verdict.title}</div>
         <div style={{ marginTop: 4 }}>{r.verdict.plain}</div>
+        {sizes && <div className="small" style={{ marginTop: 8 }} id="size-advice"><b>Size this pool can take:</b> {sizes.s3 > 0 ? <>up to about <b>{fmtUsd(sizes.s3)}</b> keeps the round trip under 3%</> : <>no trade size keeps the round trip under 3% here (fees alone are too high)</>}; {sizes.s10 > 0 ? <>up to about <b>{fmtUsd(sizes.s10)}</b> keeps it under 10%.</> : <>no size stays under 10%.</>}</div>}
       </div>
 
       <div className="flow3" style={{ marginTop: 12 }}>

@@ -89,4 +89,20 @@ export function exitValue(p: Omit<RealityParams, "spendUsd" | "stress">, tokens:
   const exitUsd = Math.max(0, cpOut(tokens - tfee(tokens, tfBps, p.transferFeeMaxTokens), T, Q, feeBps) - net) * qp;
   return { quotedUsd, exitUsd, lossPct: quotedUsd > 0 ? ((quotedUsd - exitUsd) / quotedUsd) * 100 : 0, shareOfExitPct: (quotedUsd / (Q * qp)) * 100 };
 }
+/**
+ * Largest spend (USD) whose round-trip loss stays under targetPct. Tiny trades can also fail the target because the
+ * fixed network fee dominates, so we scan a geometric grid for the largest passing size, then refine by bisection.
+ * Returns 0 if no size passes (fees alone too high).
+ */
+export function maxSpendUnder(p: Omit<RealityParams, "spendUsd" | "stress">, targetPct: number): number {
+  const rt = (s: number) => realityCheck({ ...p, spendUsd: s })?.roundTripLossPct ?? Infinity;
+  const hi = Math.max(10, p.quoteReserve * p.quotePriceUsd * 4);
+  const grid: number[] = []; for (let s = 1; s <= hi; s *= 1.25) grid.push(s); grid.push(hi);
+  let k = -1; for (let i = 0; i < grid.length; i++) if (rt(grid[i]) < targetPct) k = i;
+  if (k < 0) return 0;
+  if (k === grid.length - 1) return hi;
+  let lo = grid[k], up = grid[k + 1];
+  for (let i = 0; i < 50 && up - lo > Math.max(0.5, lo * 0.001); i++) { const mid = (lo + up) / 2; if (rt(mid) < targetPct) lo = mid; else up = mid; }
+  return lo;
+}
 export const LADDER_USD = [25, 100, 500, 1000, 5000, 25000];
