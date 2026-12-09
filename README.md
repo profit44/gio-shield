@@ -6,7 +6,7 @@ GIO Shield is pre-trade due diligence for ordinary Solana users. Paste a token m
 
 Built for the CoinGecko "Long Tail" hackathon on Superteam Earn, Consumer Apps track.
 
-- Live app: _pending: the Vercel deploy needs the owner's approval (see "Status")._
+- Live app: https://gio-shield.vercel.app
 - Data branch (written by GitHub Actions every 6 h): https://github.com/profit44/gio-shield/tree/data
 - Demo video: `SHIELD_DEMO.mp4` (delivered with the submission)
 
@@ -73,10 +73,26 @@ npm run build && npm start
 
 [CoinGecko usage](docs/COINGECKO.md) · [Solana usage](docs/SOLANA.md) · [Methodology](docs/METHODOLOGY.md) · [Security](docs/SECURITY.md) · [Testing](docs/TESTING.md)
 
-## Status (8 Dec 2026)
+## How to test in 60 seconds
 
-- **Vercel deploy:** pending. The deploy request needs the owner's approval, and the approval card expired. The owner also has to add `COINGECKO_API_KEY` in Vercel. Until then, the app works without the key in stored mode.
-- **Screenshots and video:** recorded from a local production build (`next build && next start`) of this repository.
+1. Open https://gio-shield.vercel.app and paste a token mint or pool address, e.g. BONK `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` (try a pool address too: Shield resolves the token).
+2. Read the **Result** counts: high / medium risk signals found, checks where nothing was found, checks that could not be completed. Expand *Evidence* under any check to see the source and timestamp.
+3. In the **Transaction Reality Check**, change the spend ($25 to $5,000 presets), the pool or the fee, and compare *You pay → You receive → Sell right back*.
+4. Click **Get a live Jupiter quote** to compare the model with a live route quote (read-only).
+5. Optional: paste any public wallet address under **Your wallet** to see what selling its position would really return.
+6. **Reports**: click **Verify against Solana devnet** to check a run report's hash against its on-chain memo. **Method** lists every formula and threshold.
+
+JSON: https://gio-shield.vercel.app/api/analyze/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 · Health: https://gio-shield.vercel.app/api/health
+
+## CoinGecko and Solana integration
+
+- CoinGecko (server-side, cached): onchain token + top pools with composition, token info, top holders, holders chart, pool trades, daily OHLCV, `/simple/price`. Full list: [docs/COINGECKO.md](docs/COINGECKO.md).
+- Solana: mint/freeze authority and Token-2022 extensions read from mainnet RPC, read-only wallet balances, devnet Memo anchoring of report hashes. Details: [docs/SOLANA.md](docs/SOLANA.md).
+
+## Status (9 Dec 2026)
+
+- **Deployed:** https://gio-shield.vercel.app. `/api/health` reports the CoinGecko key configured, and `/api/analyze/<BONK>` returned a live analysis (`mode: live`).
+- **Screenshots and video:** recorded from a local production build (`next build && next start`) of this repository before the public deploy.
 
 ## Disclaimer
 
