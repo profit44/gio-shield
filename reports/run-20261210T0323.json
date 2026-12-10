@@ -1,0 +1,65 @@
+{
+  "id": "run-20261210T0323",
+  "t": "2026-12-10T03:23:44.422Z",
+  "methodVersion": "shield-method-1.0",
+  "title": "GIO Shield watch run",
+  "samples": [
+    {
+      "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "reportId": "sh-DezXAZ8z-20261210T0323",
+      "hash": "5846d8af8a43c1b157fec3e7068801f3127820963c42e35e5a5837f2af980293",
+      "high": 1,
+      "medium": 3
+    },
+    {
+      "address": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "reportId": "sh-EKpQGSJt-20261210T0323",
+      "hash": "51c0ec7a78736f7a7344aaa630a4ea0402ae12ea3bd6ed0054087918bf5509d5",
+      "high": 1,
+      "medium": 4
+    },
+    {
+      "address": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "reportId": "sh-2b1kV6Dk-20261210T0323",
+      "hash": "3d972116b8bc502335e811649538207450c3e29acf2dd48c55074e580ae56ca7",
+      "high": 6,
+      "medium": 3
+    },
+    {
+      "address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "reportId": "sh-2j5SaS7x-20261210T0323",
+      "hash": "a2ba04101ed1655220f68630608bad5133883e1817893c1c359591cea36de618",
+      "high": 0,
+      "medium": 0
+    },
+    {
+      "address": "wjtfbqJa2fGybxjmL7gqft2fW8S7mBRnx6aXDNTpump",
+      "reportId": "sh-wjtfbqJa-20261210T0323",
+      "hash": "cdca0f9461b035faa419d150a4ea3f749fc434b5061808b51fb5f77b6d76cb3f",
+      "high": 3,
+      "medium": 3
+    },
+    {
+      "address": "HebauSrhg2LqS1RGrP6mnXKDTYnUgJhJE1nUPiWQpump",
+      "reportId": "sh-HebauSrh-20261210T0323",
+      "hash": "34c2fba92a629d37e20f45d6662e0dd8e46bea66f431a5d2cddf378e97d40be2",
+      "high": 3,
+      "medium": 3
+    },
+    {
+      "address": "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump",
+      "reportId": "sh-6AJ1bDKR-20261210T0323",
+      "hash": "a98b7e2d2509796cf40e803ccbc95086e0b3b3965687ebbeb506ba4e715c076d",
+      "high": 3,
+      "medium": 3
+    },
+    {
+      "address": "3wLmF5BmzmaithBme5C2U7269NkXLGU7w7tx2fEopump",
+      "reportId": "sh-3wLmF5Bm-20261210T0323",
+      "hash": "eff6f2bd176c474b29a18c84b8d141ecb566582aa65b8948d4bc3d37439bc556",
+      "high": 4,
+      "medium": 2
+    }
+  ],
+  "disclaimer": "Risk signals found/not found from public data at the stated time. Not a safety rating and not financial advice."
+}
