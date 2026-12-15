@@ -59,3 +59,8 @@ select,input{background:#0d1219;color:var(--text);border:1px solid var(--line);b
 .disclaimer{border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:12px;background:#0d1219}
 .samplecard{display:block;color:var(--text)}.samplecard:hover{border-color:#38bdf8aa;text-decoration:none}
 @media(max-width:560px){.kv{grid-template-columns:1fr;gap:0 0}.kv div:nth-child(even){margin-bottom:6px}.search{flex-direction:column}.search button{padding:10px}}
+
+/* Mobile fixes (15 Dec 2026): keep the nav reachable and long evidence lines from widening the page */
+summary{overflow-wrap:anywhere}
+details{min-width:0}
+@media(max-width:600px){header.top .wrap{height:auto;min-height:52px;flex-wrap:wrap;row-gap:2px;padding-top:8px;padding-bottom:8px;overflow-x:visible}header.top nav{display:flex;flex-wrap:wrap;gap:2px 14px}header.top nav a{margin-right:0;padding:4px 0}select,input{font-size:16px}}

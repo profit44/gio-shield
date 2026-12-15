@@ -75,7 +75,7 @@ npm run build && npm start
 
 ## How to test in 60 seconds
 
-1. Open https://gio-shield.vercel.app and paste a token mint or pool address, e.g. BONK `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` (try a pool address too: Shield resolves the token).
+1. Open https://gio-shield.vercel.app and paste a token mint or pool address, e.g. BONK `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` (try a pool address too: Shield resolves the token). If you don't have an address handy, use the **New here? Try an example** links under the search box (BONK, WIF, PYUSD, or a BONK pool address).
 2. Read the **Result** counts: high / medium risk signals found, checks where nothing was found, checks that could not be completed. Expand *Evidence* under any check to see the source and timestamp.
 3. In the **Transaction Reality Check**, change the spend ($25 to $5,000 presets), the pool or the fee, and compare *You pay → You receive → Sell right back*.
 4. Click **Get a live Jupiter quote** to compare the model with a live route quote (read-only).

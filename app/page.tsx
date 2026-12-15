@@ -5,11 +5,13 @@ export const revalidate = 300;
 
 export default async function Home() {
   const samples = await getSampleIndex();
+  const poolExample = samples.find((s) => s.symbol === "Bonk")?.primaryPool ?? null;
   return (<div>
     <p className="label" style={{ marginTop: 10 }}>Pre-trade due diligence for Solana</p>
     <h1 className="hero">Before you buy: what would you <span style={{ color: "var(--teal)" }}>actually</span> get, and could you get out?</h1>
     <p className="lead">Paste a token or pool address. GIO Shield reads CoinGecko onchain data and the token's mint account on Solana, then shows the risk signals it found (and didn't), with evidence and timestamps. The <b>Transaction Reality Check</b> tells you, for your trade size, how many tokens you'd receive after fees and price impact, what selling them straight back would return, and what happens to your exit if a big holder sells first.</p>
-    <div className="card hl" style={{ marginTop: 14 }}><SearchBox /><p className="tiny muted" style={{ marginTop: 8 }}>Read-only. GIO Shield never asks you to sign anything and never says a token is "safe".</p></div>
+    <div className="card hl" style={{ marginTop: 14 }}><SearchBox /><p className="tiny muted" style={{ marginTop: 8 }}>Read-only. GIO Shield never asks you to sign anything and never says a token is "safe".</p>
+      <div className="row tiny" style={{ marginTop: 8 }}><span className="muted">New here? Try an example:</span>{samples.filter((s) => s.summary && ["Bonk", "$WIF", "PYUSD"].includes(s.symbol ?? "")).map((s) => <Link key={s.address} className="pill" href={"/t/" + s.address}>{s.symbol} <span className="muted">(token)</span></Link>)}{poolExample && <Link className="pill" href={"/t/" + poolExample}>A Bonk pool <span className="muted">(pool address)</span></Link>}</div></div>
 
     <h2>Recent analyses of real tokens</h2>
     <p className="small muted" style={{ marginTop: -4 }}>Made by the watch pipeline every 6 hours and stored with their timestamps. Open one to see the full evidence, even when live data is unavailable.</p>

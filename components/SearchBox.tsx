@@ -11,8 +11,8 @@ export default function SearchBox({ initial = "" }: { initial?: string }) {
     setErr(null); setBusy(true); router.push("/t/" + a);
   };
   return (<form onSubmit={go}>
-    <div className="search"><input value={v} onChange={(e) => setV(e.target.value)} placeholder="Paste a Solana token mint or pool address" aria-label="Token or pool address" autoComplete="off" spellCheck={false} /><button disabled={busy}>{busy ? "Checking…" : "Check"}</button></div>
-    {err && <p className="small" style={{ color: "var(--amber)" }}>{err}</p>}
+    <div className="search"><input value={v} onChange={(e) => setV(e.target.value)} placeholder="Token mint or pool address" aria-label="Token or pool address" autoComplete="off" spellCheck={false} /><button disabled={busy}>{busy ? "Checking…" : "Check"}</button></div>
+    {err && <p className="small" role="alert" style={{ color: "var(--amber)" }}>{err}</p>}
     {busy && <p className="small muted">Reading CoinGecko onchain data and the Solana mint account… usually 3–10 seconds.</p>}
   </form>);
 }
