@@ -64,3 +64,4 @@ select,input{background:#0d1219;color:var(--text);border:1px solid var(--line);b
 summary{overflow-wrap:anywhere}
 details{min-width:0}
 @media(max-width:600px){header.top .wrap{height:auto;min-height:52px;flex-wrap:wrap;row-gap:2px;padding-top:8px;padding-bottom:8px;overflow-x:visible}header.top nav{display:flex;flex-wrap:wrap;gap:2px 14px}header.top nav a{margin-right:0;padding:4px 0}select,input{font-size:16px}}
+.sig,.card,.small{overflow-wrap:anywhere}
