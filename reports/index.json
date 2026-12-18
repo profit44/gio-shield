@@ -1,5 +1,19 @@
 [
   {
+    "id": "run-20261218T0540",
+    "t": "2026-12-18T05:40:04.455Z",
+    "hash": "701a7c5b6d440b9ca5b30519e455b45e2b11a3ecb2d2099e8e06f2d81f838d31",
+    "samples": 8,
+    "anchor": {
+      "cluster": "devnet",
+      "signature": "4dmqKCjNAJYQXrScA1QEJcGGnbpr8ymeTEUPUn7gCkkLPiV11BjvtcwfQoGJ3mUfMLd1UVa22KbyeXui4cGNFqYZ",
+      "memo": "gio-shield:v1:run-20261218T0540:701a7c5b6d440b9ca5b30519e455b45e2b11a3ecb2d2099e8e06f2d81f838d31",
+      "signer": "BhaNoNBzdfNU4wBcAE3SvtR5gw5eDcTY1RmuNSMmZ8nh",
+      "slot": 534318365,
+      "at": "2026-12-18T05:40:12.521Z"
+    }
+  },
+  {
     "id": "run-20261217T2217",
     "t": "2026-12-17T22:17:30.368Z",
     "hash": "12f5b0196533ae066a0848dae41abc6765be56569c3e8d716784601079aa7343",
