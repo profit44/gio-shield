@@ -5,18 +5,18 @@
     "name": "Bonk",
     "image": "https://coin-images.coingecko.com/coins/images/28600/small/bonk.jpg?1696527587",
     "why": "Large, established memecoin (BONK)",
-    "generatedAt": "2026-12-24T18:59:16.664Z",
-    "reportId": "sh-DezXAZ8z-20261224T1859",
-    "hash": "1c9f4cd5bdc391b1e3e209e01029321b1aec7af3e92dd80069882fb67da878c6",
+    "generatedAt": "2026-12-25T06:33:19.882Z",
+    "reportId": "sh-DezXAZ8z-20261225T0633",
+    "hash": "44e3c26dc411b2bac4425e7338f1a0e17d234d830569c4f21fc50cb1b0d3dcd5",
     "summary": {
       "high": 1,
-      "medium": 3,
+      "medium": 4,
       "low": 0,
-      "notFound": 15,
+      "notFound": 14,
       "unknown": 1,
-      "headline": "1 high and 3 medium risk signals found; 15 checks found nothing; 1 could not be completed."
+      "headline": "1 high and 4 medium risk signals found; 14 checks found nothing; 1 could not be completed."
     },
-    "primaryPool": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+    "primaryPool": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
     "calls": 6
   },
   {
@@ -25,9 +25,9 @@
     "name": "dogwifhat",
     "image": "https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428",
     "why": "Established memecoin (WIF)",
-    "generatedAt": "2026-12-24T18:59:18.069Z",
-    "reportId": "sh-EKpQGSJt-20261224T1859",
-    "hash": "4c5760b25f722bf7785f039b1978bef7e4aaf3cdf33117e1cb093f93193c8a06",
+    "generatedAt": "2026-12-25T06:33:21.028Z",
+    "reportId": "sh-EKpQGSJt-20261225T0633",
+    "hash": "84b3e0faa8b60919a4c1655cdc9253e5989de161341ac11290460e08d55762fd",
     "summary": {
       "high": 1,
       "medium": 4,
@@ -45,16 +45,16 @@
     "name": "PayPal USD",
     "image": "https://coin-images.coingecko.com/coins/images/31212/small/PYUSD_Token_Logo_2x.png?1765987788",
     "why": "Token-2022 stablecoin with freeze, mint, permanent delegate (PYUSD)",
-    "generatedAt": "2026-12-24T18:59:19.106Z",
-    "reportId": "sh-2b1kV6Dk-20261224T1859",
-    "hash": "2c5f18cee6bdf30d1d9e40bd9cad2faabe44fd0fce35a12be0e4585db1eac8b9",
+    "generatedAt": "2026-12-25T06:33:22.011Z",
+    "reportId": "sh-2b1kV6Dk-20261225T0633",
+    "hash": "1b388bc3104d06e26ac25b127e5421d9df9b60ea22f808985bef4e277623932c",
     "summary": {
       "high": 6,
-      "medium": 2,
+      "medium": 3,
       "low": 0,
-      "notFound": 10,
+      "notFound": 9,
       "unknown": 2,
-      "headline": "6 high and 2 medium risk signals found; 10 checks found nothing; 2 could not be completed."
+      "headline": "6 high and 3 medium risk signals found; 9 checks found nothing; 2 could not be completed."
     },
     "primaryPool": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
     "calls": 6
@@ -65,9 +65,9 @@
     "name": "Claudia",
     "image": "https://coin-images.coingecko.com/coins/images/102179377/small/claudia.png?1795766808",
     "why": "Graduated pump.fun token on PumpSwap, mid cap (CLAUDIA)",
-    "generatedAt": "2026-12-24T18:59:20.824Z",
-    "reportId": "sh-2j5SaS7x-20261224T1859",
-    "hash": "86d0c382f589be30dcc06f40eadc97df98bf8e0027c0ad4b4eec2ee8c2ad4ee9",
+    "generatedAt": "2026-12-25T06:33:22.926Z",
+    "reportId": "sh-2j5SaS7x-20261225T0633",
+    "hash": "36022c783e099a009603268c213400e2cd0648a418783cab8a8610c614f1aa67",
     "summary": {
       "high": 0,
       "medium": 0,
@@ -85,9 +85,9 @@
     "name": "Satoshi Inu",
     "image": "https://assets.geckoterminal.com/56mj3qq0n1j8ph48h291kjii98ne",
     "why": "Day-old PumpSwap token (SATINU)",
-    "generatedAt": "2026-12-24T18:59:22.188Z",
-    "reportId": "sh-wjtfbqJa-20261224T1859",
-    "hash": "59872d7e5edc41982d625116979bc5571fc00a60bf04dd807755503e65579555",
+    "generatedAt": "2026-12-25T06:33:24.191Z",
+    "reportId": "sh-wjtfbqJa-20261225T0633",
+    "hash": "d648b713debad3b942e3149ce8c5c87c63c1443998edef02d1574dd619a0fda0",
     "summary": {
       "high": 3,
       "medium": 2,
@@ -105,19 +105,19 @@
     "name": "Cupsey The Grindoor",
     "image": "https://assets.geckoterminal.com/hjfi146w73dz7hodlhn1ml65tbdl",
     "why": "Hours-old PumpSwap token (GRINDOOR)",
-    "generatedAt": "2026-12-24T18:59:22.923Z",
-    "reportId": "sh-HebauSrh-20261224T1859",
-    "hash": "378b49a9b5a1c5041d5ef69cc6c1a412cbadf3ba56aaaa7a56e1874f27d0025a",
+    "generatedAt": "2026-12-25T06:33:24.872Z",
+    "reportId": "sh-HebauSrh-20261225T0633",
+    "hash": "4a5ac78573baac12c73b44ed4104f930fa8b26a177e3d22dcc303bdb4a43d301",
     "summary": {
-      "high": 0,
-      "medium": 0,
+      "high": 3,
+      "medium": 1,
       "low": 0,
-      "notFound": 7,
-      "unknown": 7,
-      "headline": "No risk signals found in 7 checks (7 could not be completed). This is not a guarantee of safety."
+      "notFound": 15,
+      "unknown": 1,
+      "headline": "3 high and 1 medium risk signals found; 15 checks found nothing; 1 could not be completed."
     },
-    "primaryPool": null,
-    "calls": 4
+    "primaryPool": "ENvGx8fwtoimw6LpfJdc9YwQ2sN8TxfytqFPx7BX87o6",
+    "calls": 6
   },
   {
     "address": "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump",
@@ -125,9 +125,9 @@
     "name": "Memes Into Money",
     "image": "https://assets.geckoterminal.com/g2ej5ublc68imswsy2qlm5fco28x",
     "why": "Hours-old PumpSwap token, thin liquidity (MIM)",
-    "generatedAt": "2026-12-24T18:59:23.389Z",
-    "reportId": "sh-6AJ1bDKR-20261224T1859",
-    "hash": "c71cdfa75a1a59539f2e84fec82c3591af0f3afce0de70962883b544d03300c8",
+    "generatedAt": "2026-12-25T06:33:25.480Z",
+    "reportId": "sh-6AJ1bDKR-20261225T0633",
+    "hash": "f5ea5b3609553f0f16b86fdaab33092a0e27d79f9c6b67dc05385944420daf7b",
     "summary": {
       "high": 3,
       "medium": 1,
@@ -145,9 +145,9 @@
     "name": "weird cat",
     "image": "https://assets.geckoterminal.com/phji4htme8anuhvgyubxxu5x26lr",
     "why": "Tiny pump.fun bonding-curve token (weirdcat)",
-    "generatedAt": "2026-12-24T18:59:24.057Z",
-    "reportId": "sh-3wLmF5Bm-20261224T1859",
-    "hash": "f5d1057581b282f0d10f1441954c5ae853a1cf6e5479f6788524697832d0ec8b",
+    "generatedAt": "2026-12-25T06:33:26.150Z",
+    "reportId": "sh-3wLmF5Bm-20261225T0633",
+    "hash": "5e0103dea140e54d4291c9cb28fc7d0f336eca4a499cdc0ba468e93dc0441c71",
     "summary": {
       "high": 0,
       "medium": 0,
